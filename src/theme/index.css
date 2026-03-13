@@ -1,7 +1,7 @@
 :root {
   --hb-font-sans: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
   --hb-font-display: 'Space Grotesk', 'Manrope', sans-serif;
-  --hb-bg-image: url('/backgrounds/homebook-dawn.svg');
+  --hb-bg-image: url('/img/bg/Mountains.Light@3x.webp');
   --hb-bg-solid: #c7d9ea;
   --hb-shell-bg: rgba(248, 251, 255, 0.68);
   --hb-shell-border: rgba(255, 255, 255, 0.62);
@@ -36,22 +36,37 @@ body,
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   color: var(--hb-text);
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0)),
-    var(--hb-bg-image) center center / cover fixed no-repeat,
-    var(--hb-bg-solid);
+  background: var(--hb-bg-solid);
+  isolation: isolate;
 }
 
 body::before {
+  content: '';
+  background-image: var(--hb-bg-image);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   background:
     linear-gradient(160deg, rgba(240, 246, 255, 0.25), rgba(13, 34, 56, 0.18)),
     radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  z-index: 0;
   pointer-events: none;
 }
 
